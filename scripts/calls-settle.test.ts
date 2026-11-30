@@ -115,15 +115,29 @@ test("the verified book round-trips through the CSV and the scorer", () => {
   const issues = collectIssues(rows);
   assert.deepEqual(issues.errors, []);
   assert.ok(rows.length > 0);
+  const pendingIds: string[] = [];
   for (const row of rows) {
     assert.ok(row.source_url.startsWith("https://"));
     for (const kind of CHECKPOINTS) {
-      assert.equal(row[`${kind}_status`], "GRADED");
+      const status = row[`${kind}_status`];
+      if (status === "PENDING") {
+        assert.equal(row[`${kind}_price`], "");
+        pendingIds.push(`${row.call_id} ${kind}`);
+        continue;
+      }
+      assert.equal(status, "GRADED");
       assert.ok(Number(row.ref_price) > 0);
       assert.ok(Number(row[`${kind}_price`]) > 0);
       assert.match(row[`${kind}_text`], new RegExp(`^${row.primary} \\(\\$`));
     }
   }
+  // Wednesday December 2 and Friday December 4 have not printed. Monday noon has.
+  assert.deepEqual(pendingIds.sort(), [
+    "2026-11-30__AdamMancini4 friday",
+    "2026-11-30__AdamMancini4 wednesday",
+    "2026-11-30__TraderJonesy friday",
+    "2026-11-30__TraderJonesy wednesday",
+  ]);
 });
 
 test("duplicate ids, a missing source, a graded row without prices, a foreign ticker, a bad date, and an impossible score fail", () => {
