@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { IBM_Plex_Mono, Outfit } from "next/font/google";
 import { SiteFooter, SiteHeader } from "@/components/chrome";
 import { PRODUCT_NAME } from "@/lib/brand";
@@ -53,6 +54,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <SiteHeader />
         <main id="content">{children}</main>
         <SiteFooter />
+        <Analytics />
       </body>
     </html>
   );
