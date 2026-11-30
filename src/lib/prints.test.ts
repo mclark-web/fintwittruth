@@ -3,7 +3,7 @@ import test from "node:test";
 import { buildDataset } from "./dataset";
 import { DEMO_OPEN_COHORT_SLUG, FEATURED_COHORT_SLUG, LATEST_COHORT_SLUG } from "./demo-data";
 import { formatSignedPct, moveArrow } from "./format";
-import { READOUT_META } from "./labels";
+import { readoutClock, READOUT_META } from "./labels";
 import {
   callCheckpointLabel,
   callStance,
@@ -123,6 +123,10 @@ test("a readout bubble is the predicted ticker, its print, and the move from the
   assert.equal(READOUT_META.wednesday.time, "4:00 PM ET");
   assert.equal(READOUT_META.friday.short, "Fri close");
   assert.equal(READOUT_META.friday.time, "4:00 PM ET");
+  assert.equal(readoutClock("friday", "2026-11-23"), "1:00 PM ET");
+  assert.equal(readoutClock("wednesday", "2026-11-23"), "4:00 PM ET");
+  assert.equal(readoutClock("friday", "2026-11-16"), "4:00 PM ET");
+  assert.equal(readoutClock("monday", "2026-11-23"), "12:00 PM ET");
 
   const up = predictedReadout(
     [{ symbol: "NVDA", ref: 219.82, mondayOpen: null, monday: 225.1, wednesday: null, friday: null }],

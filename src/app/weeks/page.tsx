@@ -6,7 +6,7 @@ import { closedPendingLiveWeeks, emptyLiveWeeks, futureLiveWeek } from "@/lib/em
 import { etYmd, formatScopeWhen, formatScore, formatShortDay } from "@/lib/format";
 import { emptyWeekHeading, emptyWeekSearchLine } from "@/lib/search-scope";
 import { gcBoardGrade, LABOR_DAY_UNGRADED_LINE, UNGRADED_HORIZON, ungradedHorizonLine } from "@/lib/grades";
-import { READOUT_META } from "@/lib/labels";
+import { readoutClock, READOUT_META } from "@/lib/labels";
 import { getCohortList } from "@/lib/queries";
 import { READOUTS } from "@/lib/scoring";
 
@@ -131,10 +131,11 @@ export default async function WeeksPage() {
                     const settled = row.cohort.statuses[kind] === "published" && avg != null;
                     const calibration = settled && avg != null ? gcBoardGrade([avg]) : null;
                     const graded = calibration && !calibration.ungraded ? calibration : null;
+                    const clock = readoutClock(kind, etYmd(row.cohort.mondayAt));
                     const waitingLine = ungradedHorizonLine({
                       kind,
                       sessionYmd: etYmd(row.cohort.mondayAt),
-                      time: READOUT_META[kind].time,
+                      time: clock,
                     });
                     return (
                       <li key={kind}>
@@ -143,7 +144,7 @@ export default async function WeeksPage() {
                           className="block rounded-xl border border-line bg-sheet px-3 py-3 hover:border-pine"
                         >
                         <span className="text-xs tracking-wide text-[#9a9aa3]">
-                          {READOUT_META[kind].short} · {READOUT_META[kind].time}
+                          {READOUT_META[kind].short} · {clock}
                         </span>
                         <span className="mt-2 block">
                           <GcTube
@@ -159,10 +160,10 @@ export default async function WeeksPage() {
                         </span>
                         <span className="mt-1 block text-xs text-muted">
                           {settled
-                            ? `On the board · ${READOUT_META[kind].time}`
+                            ? `On the board · ${clock}`
                             : waitingLine === LABOR_DAY_UNGRADED_LINE
                               ? waitingLine
-                              : `Off the board until ${READOUT_META[kind].time}`}
+                              : `Off the board until ${clock}`}
                         </span>
                         </Link>
                       </li>

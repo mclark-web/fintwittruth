@@ -389,6 +389,112 @@
           "verification": "Fetched 2026-11-20 from the account timeline. created_at Sat Nov 14 13:55:08 +0000 2026 (8:55 AM ET), inside the Wednesday 12:00 PM ET through Sunday 5:00 PM ET collect window. Text is the public post. The post names #ES_F, says bulls have work to do, and gives 7600, 7675, and 7809 as the upside path, then ATHs. Primary print is SPY because ES grades on the SPY print. The ES point levels are not stored as SPY prices. Earlier posts in the window were same-session scalps."
         }
       ]
+    },
+    {
+      "slug": "2026-11-23",
+      "historySlug": "2026-11-23",
+      "title": "Verified weekend book",
+      "summary": "Public posts from Wednesday, November 18, 2026 at 12:00 PM ET through Sunday, November 22 at 5:00 PM ET. Substack was checked. X timelines were read for the accounts in this book and for other watchlist and FinTwit accounts. This is not a complete watchlist pass. Each card quotes the post and links the source. This is not a complete FinTwit scrape. Monday noon is recorded. Wednesday, November 25 is that day's official close. Friday, November 27 is the 1:00 PM ET early close.",
+      "monday": { "year": 2026, "month": 11, "day": 23 },
+      "calls": [
+        {
+          "id": "2026-11-23__AdamMancini4",
+          "handle": "AdamMancini4",
+          "displayName": "Adam Mancini",
+          "bio": "Verified public post. The card quotes the post and links the canonical URL.",
+          "posture": "Sell the backtest",
+          "accent": "#0f766e",
+          "bucket": "watchlist",
+          "postedAt": "2026-11-21T13:42:43.000Z",
+          "sourceUrl": "https://x.com/AdamMancini4/status/2124136426799235525",
+          "direction": "bearish",
+          "conviction": "medium",
+          "primary": "SPY",
+          "sentiment": "panic",
+          "toneLabel": "Bears control",
+          "engagement": 0,
+          "tickers": ["ES"],
+          "explicit": true,
+          "levels": [],
+          "body": "Big Picture View: Since Aug, #ES_F was contained in a big megaphone pattern with 7309 support. This week it failed & we sold. ES also lost its trendline from April 2025. Bears control<7309\n\nPlan:  6897=big support. 7125 reclaim now sees 7223, 7309 backtest. Sell there. 6770 below 6897",
+          "verification": "Fetched 2026-11-30 from the account timeline. created_at Sat Nov 21 13:42:43 +0000 2026 (8:42 AM ET), inside the Wednesday 12:00 PM ET through Sunday 5:00 PM ET collect window. Text is the public note. The post names #ES_F, says bears control below 7309, and says sell the 7309 backtest, with 6770 below 6897. Primary print is SPY because ES grades on the SPY print. The ES point levels are not stored as SPY prices. Earlier posts in the window were same-session level updates."
+        },
+        {
+          "id": "2026-11-23__TraderJonesy",
+          "handle": "TraderJonesy",
+          "displayName": "TraderJonesy",
+          "bio": "Verified public post. The card quotes the post and links the canonical URL.",
+          "posture": "Rally into Thanksgiving",
+          "accent": "#0f766e",
+          "bucket": "watchlist",
+          "postedAt": "2026-11-19T15:43:52.000Z",
+          "sourceUrl": "https://x.com/TraderJonesy/status/2123442140445340035",
+          "direction": "bullish",
+          "conviction": "medium",
+          "primary": "SPY",
+          "sentiment": "meltup",
+          "toneLabel": "Rally into Thanksgiving",
+          "engagement": 0,
+          "tickers": ["QQQ", "SPY"],
+          "explicit": true,
+          "levels": [],
+          "body": "Nevertheless, I am still leaning towards a rally over the next week or two, up into and shortly thereafter Thanksgiving. \n\nI trimmed three of the ten calls that I had on $QQQ. \n\nI have about 9 calls to deploy if they try to rug this thing down to $640. \n\nI want a total of 16 calls if I get to my levels. Currently holding 7 that are up 5.8% right now. \n\nBring it on bears. $SPY",
+          "verification": "Fetched 2026-11-30 from the account timeline. created_at Thu Nov 19 15:43:52 +0000 2026 (10:43 AM ET), inside the Wednesday 12:00 PM ET through Sunday 5:00 PM ET collect window. Text is the public note. The post names $QQQ and $SPY, leans toward a rally over the next week or two into Thanksgiving, and says bring it on bears. Primary print is SPY. $640 is where the post would add $QQQ calls on a rug. That number is not stored as a target. Earlier posts in the window were historical comparisons or same-session notes."
+        }
+      ]
+    },
+    {
+      "slug": "2026-11-30",
+      "historySlug": "2026-11-30",
+      "title": "Verified weekend book",
+      "summary": "Public posts from Wednesday, November 25, 2026 at 12:00 PM ET through Sunday, November 29 at 5:00 PM ET. The loaded calls are posts from Saturday, November 28 and Sunday, November 29. Substack was checked. X timelines were read for the watchlist and a wider set of FinTwit accounts. Each card quotes the post and links the source. This is not a complete FinTwit scrape. Monday noon is recorded. Wednesday, December 2 and Friday, December 4 are not graded yet.",
+      "monday": { "year": 2026, "month": 11, "day": 30 },
+      "calls": [
+        {
+          "id": "2026-11-30__CheddarFlow",
+          "handle": "CheddarFlow",
+          "displayName": "Cheddar Flow",
+          "bio": "Verified public post. The card quotes the post and links the canonical URL.",
+          "posture": "Short squeeze",
+          "accent": "#0f766e",
+          "bucket": "watchlist",
+          "postedAt": "2026-11-29T16:11:32.000Z",
+          "sourceUrl": "https://x.com/CheddarFlow/status/2127072982702882988",
+          "direction": "bullish",
+          "conviction": "medium",
+          "primary": "SPY",
+          "sentiment": "meltup",
+          "toneLabel": "Short squeeze",
+          "engagement": 0,
+          "tickers": ["SPY"],
+          "explicit": true,
+          "levels": [],
+          "body": "$SPY is on the cusp of a MAJOR Short Squeeze🚨\n\nWatch Now: https://t.co/LgDTG4apJp https://t.co/v6xUq5GUtc",
+          "verification": "Fetched 2026-11-30 from the account timeline. created_at Sun Nov 29 16:11:32 +0000 2026 (11:11 AM ET), inside the Wednesday 12:00 PM ET through Sunday 5:00 PM ET collect window. Text is the public post. The post names $SPY and says it is on the cusp of a short squeeze. Primary print is SPY. No price level is stated, so none is stored. Wednesday, December 2 and Friday, December 4 are still ahead."
+        },
+        {
+          "id": "2026-11-30__TraderJonesy",
+          "handle": "TraderJonesy",
+          "displayName": "TraderJonesy",
+          "bio": "Verified public post. The card quotes the post and links the canonical URL.",
+          "posture": "Open green",
+          "accent": "#0f766e",
+          "bucket": "watchlist",
+          "postedAt": "2026-11-29T19:42:57.000Z",
+          "sourceUrl": "https://x.com/TraderJonesy/status/2127126184332865905",
+          "direction": "bullish",
+          "conviction": "medium",
+          "primary": "QQQ",
+          "sentiment": "meltup",
+          "toneLabel": "Calls off 670-680",
+          "engagement": 0,
+          "tickers": ["SPY", "QQQ"],
+          "explicit": true,
+          "levels": [{"symbol":"QQQ","price":670,"role":"target"},{"symbol":"QQQ","price":680,"role":"target"}],
+          "body": "Let’s have a good week team! \n\nHope you all enjoyed the food and time with family! \n\nWe should open futures up green with $SPY near 731 and $QQQ near 657. That is based off the current weekend market at the moment. \n\nMy Q’s calls mostly come off in the 670-680s. \n\nBack to the https://t.co/h9w91Q3tK4",
+          "verification": "Fetched 2026-11-30 from the account timeline. created_at Sun Nov 29 19:42:57 +0000 2026 (2:42 PM ET), inside the Wednesday 12:00 PM ET through Sunday 5:00 PM ET collect window. Text is the public post. The post names $SPY and $QQQ, says futures should open green, and says the QQQ calls come off in the 670-680s. Primary print is QQQ. 731 and 657 are where the post says the weekend market was, not targets. 670 and 680 are stored as the QQQ target zone. Wednesday, December 2 and Friday, December 4 are still ahead."
+        }
+      ]
     }
   ]
 }

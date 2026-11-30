@@ -113,7 +113,7 @@ test("November 9 and November 16 are graded through Friday", () => {
   assert.equal(november9.grades.length, november9.calls.length * 4);
   const latest = data.cohorts.find((cohort) => cohort.slug === "2026-11-16");
   assert.ok(latest);
-  assert.equal(latest.isLatest, true);
+  assert.equal(latest.isLatest, false);
   assert.equal(latest.dataset, "live");
   assert.equal(latest.calls.length, 2);
   assert.match(latest.summary, /Wednesday, November 11, 2026 at 12:00 PM ET through Sunday, November 15 at 5:00 PM ET/);
@@ -136,6 +136,58 @@ test("November 9 and November 16 are graded through Friday", () => {
   const fridayGrades = latest.grades.filter((grade) => grade.readout === "friday");
   assert.equal(fridayGrades.length, latest.calls.length);
   assert.ok(fridayGrades.every((grade) => grade.score < 40 && grade.score > 0));
+});
+
+test("November 23 is graded through the early close and November 30 has Monday noon", () => {
+  const november23 = data.cohorts.find((cohort) => cohort.slug === "2026-11-23");
+  assert.ok(november23);
+  assert.equal(november23.isLatest, false);
+  assert.equal(november23.dataset, "live");
+  assert.equal(november23.calls.length, 2);
+  assert.match(november23.summary, /Wednesday, November 18, 2026 at 12:00 PM ET through Sunday, November 22 at 5:00 PM ET/);
+  assert.match(november23.summary, /Friday, November 27 is the 1:00 PM ET early close/);
+  assert.equal(
+    november23.calls.find((call) => call.handle === "TraderJonesy")?.sourceUrl,
+    "https://x.com/TraderJonesy/status/2123442140445340035",
+  );
+  assert.equal(
+    november23.calls.find((call) => call.handle === "AdamMancini4")?.sourceUrl,
+    "https://x.com/AdamMancini4/status/2124136426799235525",
+  );
+  for (const kind of ["monday-gap", "monday", "wednesday", "friday"] as const) {
+    assert.equal(november23.readouts.find((item) => item.kind === kind)?.status, "published");
+  }
+  assert.equal(november23.grades.length, november23.calls.length * 4);
+  const jonesy = november23.grades.find((grade) => grade.callId.endsWith("TraderJonesy") && grade.readout === "friday");
+  const mancini = november23.grades.find((grade) => grade.callId.endsWith("AdamMancini4") && grade.readout === "friday");
+  assert.equal(jonesy?.score, 74);
+  assert.equal(mancini?.score, 9);
+
+  const november30 = data.cohorts.find((cohort) => cohort.slug === "2026-11-30");
+  assert.ok(november30);
+  assert.equal(november30.isLatest, true);
+  assert.equal(november30.calls.length, 2);
+  assert.match(november30.summary, /Wednesday, November 25, 2026 at 12:00 PM ET through Sunday, November 29 at 5:00 PM ET/);
+  assert.match(november30.summary, /Wednesday, December 2 and Friday, December 4 are not graded yet/);
+  assert.equal(november30.readouts.find((item) => item.kind === "monday-gap")?.status, "published");
+  assert.equal(november30.readouts.find((item) => item.kind === "monday")?.status, "published");
+  assert.equal(november30.readouts.find((item) => item.kind === "wednesday")?.status, "scheduled");
+  assert.equal(november30.readouts.find((item) => item.kind === "friday")?.status, "scheduled");
+  assert.equal(
+    november30.calls.find((call) => call.handle === "TraderJonesy")?.sourceUrl,
+    "https://x.com/TraderJonesy/status/2127126184332865905",
+  );
+  assert.equal(
+    november30.calls.find((call) => call.handle === "CheddarFlow")?.sourceUrl,
+    "https://x.com/CheddarFlow/status/2127072982702882988",
+  );
+  assert.match(november30.summary, /Saturday, November 28 and Sunday, November 29/);
+  const noon = november30.grades.filter((grade) => grade.readout === "monday");
+  assert.equal(noon.length, 2);
+  assert.equal(noon.find((grade) => grade.callId.endsWith("TraderJonesy"))?.score, 52);
+  assert.equal(noon.find((grade) => grade.callId.endsWith("CheddarFlow"))?.score, 44);
+  assert.equal(november30.grades.filter((grade) => grade.readout === "wednesday").length, 0);
+  assert.equal(november30.grades.filter((grade) => grade.readout === "friday").length, 0);
 });
 
 test("watchlist and viral posts share the weekly board", () => {
