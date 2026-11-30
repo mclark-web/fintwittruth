@@ -133,8 +133,8 @@ test("the verified book round-trips through the CSV and the scorer", () => {
   }
   // Wednesday December 2 and Friday December 4 have not printed. Monday noon has.
   assert.deepEqual(pendingIds.sort(), [
-    "2026-11-30__AdamMancini4 friday",
-    "2026-11-30__AdamMancini4 wednesday",
+    "2026-11-30__CheddarFlow friday",
+    "2026-11-30__CheddarFlow wednesday",
     "2026-11-30__TraderJonesy friday",
     "2026-11-30__TraderJonesy wednesday",
   ]);

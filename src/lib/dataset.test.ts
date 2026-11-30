@@ -173,9 +173,19 @@ test("November 23 is graded through the early close and November 30 has Monday n
   assert.equal(november30.readouts.find((item) => item.kind === "monday")?.status, "published");
   assert.equal(november30.readouts.find((item) => item.kind === "wednesday")?.status, "scheduled");
   assert.equal(november30.readouts.find((item) => item.kind === "friday")?.status, "scheduled");
+  assert.equal(
+    november30.calls.find((call) => call.handle === "TraderJonesy")?.sourceUrl,
+    "https://x.com/TraderJonesy/status/2127126184332865905",
+  );
+  assert.equal(
+    november30.calls.find((call) => call.handle === "CheddarFlow")?.sourceUrl,
+    "https://x.com/CheddarFlow/status/2127072982702882988",
+  );
+  assert.match(november30.summary, /Saturday, November 28 and Sunday, November 29/);
   const noon = november30.grades.filter((grade) => grade.readout === "monday");
   assert.equal(noon.length, 2);
-  assert.ok(noon.every((grade) => grade.score === 44));
+  assert.equal(noon.find((grade) => grade.callId.endsWith("TraderJonesy"))?.score, 52);
+  assert.equal(noon.find((grade) => grade.callId.endsWith("CheddarFlow"))?.score, 44);
   assert.equal(november30.grades.filter((grade) => grade.readout === "wednesday").length, 0);
   assert.equal(november30.grades.filter((grade) => grade.readout === "friday").length, 0);
 });
