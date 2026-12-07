@@ -131,13 +131,8 @@ test("the verified book round-trips through the CSV and the scorer", () => {
       assert.match(row[`${kind}_text`], new RegExp(`^${row.primary} \\(\\$`));
     }
   }
-  // Wednesday December 2 and Friday December 4 have not printed. Monday noon has.
-  assert.deepEqual(pendingIds.sort(), [
-    "2026-11-30__CheddarFlow friday",
-    "2026-11-30__CheddarFlow wednesday",
-    "2026-11-30__TraderJonesy friday",
-    "2026-11-30__TraderJonesy wednesday",
-  ]);
+  // November 30 is graded through Friday. December 7 had no qualifying call.
+  assert.deepEqual(pendingIds.sort(), []);
 });
 
 test("duplicate ids, a missing source, a graded row without prices, a foreign ticker, a bad date, and an impossible score fail", () => {

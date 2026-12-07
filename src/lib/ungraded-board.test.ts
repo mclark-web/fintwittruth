@@ -150,17 +150,15 @@ test("Friday September 25 uses the official close", { skip: skipWithoutDb }, asy
   assert.doesNotMatch(html, /aria-label="0% GC Scale, EXIT LIQUIDITY"/);
 });
 
-test("the pending counter uses Not graded yet", { skip: skipWithoutDb }, async () => {
+test("a fully graded live book has nothing waiting", { skip: skipWithoutDb }, async () => {
   const { default: PendingPage } = await import("../app/pending/page");
   const html = renderToStaticMarkup(await PendingPage());
   assert.doesNotMatch(html, /\/weeks\/2026-11-16\/pending/);
   assert.doesNotMatch(html, /\/weeks\/2026-11-09\/pending/);
   assert.doesNotMatch(html, /\/weeks\/2026-11-23\/pending/);
-  assert.match(html, /\/weeks\/2026-11-30\/pending/);
-  assert.match(html, /Not graded yet/);
-  assert.match(html, /2 settled · 2 waiting/);
-  assert.match(html, /Not graded yet · off the board until 4:00 PM ET/);
-  assert.doesNotMatch(html, /Nothing is waiting/);
+  assert.doesNotMatch(html, /\/weeks\/2026-11-30\/pending/);
+  assert.match(html, /Nothing is waiting/);
+  assert.doesNotMatch(html, /2 settled · 2 waiting/);
   assert.doesNotMatch(html, /aria-label="0% GC Scale, EXIT LIQUIDITY"/);
   assert.doesNotMatch(html, /NOT GRADED/);
   assert.doesNotMatch(html, />\s*\d+ not graded\s*</);

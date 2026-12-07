@@ -122,17 +122,25 @@ test("an empty week names recorded coverage and does not assume X for a later we
   const end = formatScopeWhen(laterWindow.collectEnd);
   const covered = emptyWeekSearchLine(laterWindow, "substack+x");
   assert.ok(covered.includes(`Searched Substack from ${start} through ${end}. X was searched from ${start} through ${end}.`));
+  assert.match(
+    covered,
+    /No post was one forward call on a single graded print, so there is nothing to grade\. This is not a 0% grade\./,
+  );
+  assert.doesNotMatch(covered, /No post read named a direction/);
+  assert.match(before, /No post read named a direction on /);
+  assert.match(overlap, /No post read named a direction on /);
   assert.doesNotMatch(covered, /EDT|EST/);
 });
 
 test("the open week steps to the first Monday whose collect window is still open", () => {
   const beforeClose = new Date("2026-11-15T21:57:00.000Z");
   assert.equal(formatScopeWhen(beforeClose), "Sunday, November 15 at 4:57\u00a0PM\u00a0ET");
-  // Weeks of November 16, 23, and 30 are loaded cohorts, so the resolver does not treat them as empty.
+  // Weeks of November 16, 23, and 30 are loaded cohorts. December 7 is a checked week.
   assert.equal(resolveLiveWeek("2026-11-16", beforeClose).status, 404);
   assert.equal(resolveLiveWeek("2026-11-23", beforeClose).status, 404);
   assert.equal(resolveLiveWeek("2026-11-30", beforeClose).status, 404);
-  const stillOpen = resolveLiveWeek("2026-12-07", beforeClose);
+  assert.equal(resolveLiveWeek("2026-12-07", beforeClose).status, 404);
+  const stillOpen = resolveLiveWeek("2026-12-14", beforeClose);
   assert.equal(stillOpen.status, 200);
   if (stillOpen.status === 200) assert.equal(stillOpen.kind, "future");
 
@@ -140,10 +148,11 @@ test("the open week steps to the first Monday whose collect window is still open
   assert.equal(formatScopeWhen(justClosed), "Sunday, November 15 at 5:01\u00a0PM\u00a0ET");
   assert.equal(resolveLiveWeek("2026-11-16", justClosed).status, 404);
   assert.equal(resolveLiveWeek("2026-11-23", justClosed).status, 404);
-  const rolled = resolveLiveWeek("2026-12-07", justClosed);
+  const rolled = resolveLiveWeek("2026-12-14", justClosed);
   assert.equal(rolled.status, 200);
   if (rolled.status === 200) assert.equal(rolled.kind, "future");
   assert.equal(resolveLiveWeek("2026-11-30", justClosed).status, 404);
+  assert.equal(resolveLiveWeek("2026-12-07", justClosed).status, 404);
 });
 
 test("at Sunday November 15 5:01 PM ET, the loaded week is not an unloaded closed week", () => {
@@ -154,7 +163,8 @@ test("at Sunday November 15 5:01 PM ET, the loaded week is not an unloaded close
   assert.equal(resolveLiveWeek("2026-11-23", now).status, 404);
   assert.equal(resolveLiveWeek("2026-11-30", now).status, 404);
   assert.equal(resolveLiveWeek("not-a-week", now).status, 404);
-  const nextOpen = resolveLiveWeek("2026-12-07", now);
+  assert.equal(resolveLiveWeek("2026-12-07", now).status, 404);
+  const nextOpen = resolveLiveWeek("2026-12-14", now);
   assert.equal(nextOpen.status, 200);
   if (nextOpen.status === 200) assert.equal(nextOpen.kind, "future");
 });
