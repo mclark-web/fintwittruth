@@ -85,11 +85,16 @@ export function emptyWeekHeading(coverage = ""): string {
 export function emptyWeekSearchLine(window: CohortWindow, coverage = ""): string {
   const start = formatScopeWhen(window.collectStart);
   const end = formatScopeWhen(window.collectEnd);
-  const tail = `No post read named a direction on ${GRADED_PRINT_LIST}, so there is nothing to grade. This is not a 0% grade.`;
   const reach = parseWeekCoverage(coverage);
   if (!reach) {
     return "No search coverage is recorded for this week, so there is nothing to grade. This is not a 0% grade.";
   }
+  // A full-window search can still have read posts that name a direction.
+  // Those posts are not the graded call. Substack-only and partial-X weeks keep the older sentence.
+  const tail =
+    reach.x === "full"
+      ? "No post was one forward call on a single graded print, so there is nothing to grade. This is not a 0% grade."
+      : `No post read named a direction on ${GRADED_PRINT_LIST}, so there is nothing to grade. This is not a 0% grade.`;
   const substack = reach.substack
     ? `Searched Substack from ${start} through ${end}.`
     : "Substack was not searched.";

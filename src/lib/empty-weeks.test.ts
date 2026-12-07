@@ -122,6 +122,13 @@ test("an empty week names recorded coverage and does not assume X for a later we
   const end = formatScopeWhen(laterWindow.collectEnd);
   const covered = emptyWeekSearchLine(laterWindow, "substack+x");
   assert.ok(covered.includes(`Searched Substack from ${start} through ${end}. X was searched from ${start} through ${end}.`));
+  assert.match(
+    covered,
+    /No post was one forward call on a single graded print, so there is nothing to grade\. This is not a 0% grade\./,
+  );
+  assert.doesNotMatch(covered, /No post read named a direction/);
+  assert.match(before, /No post read named a direction on /);
+  assert.match(overlap, /No post read named a direction on /);
   assert.doesNotMatch(covered, /EDT|EST/);
 });
 
