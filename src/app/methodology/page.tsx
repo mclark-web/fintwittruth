@@ -88,7 +88,10 @@ export default async function MethodologyPage() {
               grow after Sunday. One call per handle per cohort; a handle can appear in later weeks. The first
               forward-looking post covering the week that names a direction on a graded print ({GRADED_PRINT_LIST}) counts.
               An ambiguous direction is excluded. Midweek session updates are excluded. Only a weekend
-              post covering the week counts as the graded call. {methodologySourceLead(checkedWeekRows())} {OCT19_X_SCOPE}
+              post covering the week counts as the graded call. Cohorts already graded before the week of
+              December 7 stay as recorded. Weekend means after the Friday 4:00 PM ET close through Sunday
+              5:00 PM ET. Posts from Wednesday noon until the Friday close are midweek session updates.{" "}
+              {methodologySourceLead(checkedWeekRows())} {OCT19_X_SCOPE}
             </dd>
           </div>
           <div className="panel p-4">
