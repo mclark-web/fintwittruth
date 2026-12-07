@@ -447,7 +447,7 @@
       "slug": "2026-11-30",
       "historySlug": "2026-11-30",
       "title": "Verified weekend book",
-      "summary": "Public posts from Wednesday, November 25, 2026 at 12:00 PM ET through Sunday, November 29 at 5:00 PM ET. The loaded calls are posts from Saturday, November 28 and Sunday, November 29. Substack was checked. X timelines were read for the watchlist and a wider set of FinTwit accounts. Each card quotes the post and links the source. This is not a complete FinTwit scrape. Monday noon is recorded. Wednesday, December 2 and Friday, December 4 are not graded yet.",
+      "summary": "Public posts from Wednesday, November 25, 2026 at 12:00 PM ET through Sunday, November 29 at 5:00 PM ET. The loaded calls are posts from Saturday, November 28 and Sunday, November 29. Substack was checked. X timelines were read for the watchlist and a wider set of FinTwit accounts. Each card quotes the post and links the source. This is not a complete FinTwit scrape. Monday noon is recorded. Wednesday, December 2 and Friday, December 4 are those days' official closes.",
       "monday": { "year": 2026, "month": 11, "day": 30 },
       "calls": [
         {
@@ -470,7 +470,7 @@
           "explicit": true,
           "levels": [],
           "body": "$SPY is on the cusp of a MAJOR Short Squeeze🚨\n\nWatch Now: https://t.co/LgDTG4apJp https://t.co/v6xUq5GUtc",
-          "verification": "Fetched 2026-11-30 from the account timeline. created_at Sun Nov 29 16:11:32 +0000 2026 (11:11 AM ET), inside the Wednesday 12:00 PM ET through Sunday 5:00 PM ET collect window. Text is the public post. The post names $SPY and says it is on the cusp of a short squeeze. Primary print is SPY. No price level is stated, so none is stored. Wednesday, December 2 and Friday, December 4 are still ahead."
+          "verification": "Fetched 2026-11-30 from the account timeline. created_at Sun Nov 29 16:11:32 +0000 2026 (11:11 AM ET), inside the Wednesday 12:00 PM ET through Sunday 5:00 PM ET collect window. Text is the public post. The post names $SPY and says it is on the cusp of a short squeeze. Primary print is SPY. No price level is stated, so none is stored."
         },
         {
           "id": "2026-11-30__TraderJonesy",
@@ -492,7 +492,7 @@
           "explicit": true,
           "levels": [{"symbol":"QQQ","price":670,"role":"target"},{"symbol":"QQQ","price":680,"role":"target"}],
           "body": "Let’s have a good week team! \n\nHope you all enjoyed the food and time with family! \n\nWe should open futures up green with $SPY near 731 and $QQQ near 657. That is based off the current weekend market at the moment. \n\nMy Q’s calls mostly come off in the 670-680s. \n\nBack to the https://t.co/h9w91Q3tK4",
-          "verification": "Fetched 2026-11-30 from the account timeline. created_at Sun Nov 29 19:42:57 +0000 2026 (2:42 PM ET), inside the Wednesday 12:00 PM ET through Sunday 5:00 PM ET collect window. Text is the public post. The post names $SPY and $QQQ, says futures should open green, and says the QQQ calls come off in the 670-680s. Primary print is QQQ. 731 and 657 are where the post says the weekend market was, not targets. 670 and 680 are stored as the QQQ target zone. Wednesday, December 2 and Friday, December 4 are still ahead."
+          "verification": "Fetched 2026-11-30 from the account timeline. created_at Sun Nov 29 19:42:57 +0000 2026 (2:42 PM ET), inside the Wednesday 12:00 PM ET through Sunday 5:00 PM ET collect window. Text is the public post. The post names $SPY and $QQQ, says futures should open green, and says the QQQ calls come off in the 670-680s. Primary print is QQQ. 731 and 657 are where the post says the weekend market was, not targets. 670 and 680 are stored as the QQQ target zone."
         }
       ]
     }

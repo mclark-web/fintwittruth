@@ -138,7 +138,7 @@ test("November 9 and November 16 are graded through Friday", () => {
   assert.ok(fridayGrades.every((grade) => grade.score < 40 && grade.score > 0));
 });
 
-test("November 23 is graded through the early close and November 30 has Monday noon", () => {
+test("November 23 is graded through the early close and November 30 is graded through Friday", () => {
   const november23 = data.cohorts.find((cohort) => cohort.slug === "2026-11-23");
   assert.ok(november23);
   assert.equal(november23.isLatest, false);
@@ -168,11 +168,12 @@ test("November 23 is graded through the early close and November 30 has Monday n
   assert.equal(november30.isLatest, true);
   assert.equal(november30.calls.length, 2);
   assert.match(november30.summary, /Wednesday, November 25, 2026 at 12:00 PM ET through Sunday, November 29 at 5:00 PM ET/);
-  assert.match(november30.summary, /Wednesday, December 2 and Friday, December 4 are not graded yet/);
+  assert.match(november30.summary, /Wednesday, December 2 and Friday, December 4 are those days' official closes/);
+  assert.doesNotMatch(november30.summary, /not graded yet/);
   assert.equal(november30.readouts.find((item) => item.kind === "monday-gap")?.status, "published");
   assert.equal(november30.readouts.find((item) => item.kind === "monday")?.status, "published");
-  assert.equal(november30.readouts.find((item) => item.kind === "wednesday")?.status, "scheduled");
-  assert.equal(november30.readouts.find((item) => item.kind === "friday")?.status, "scheduled");
+  assert.equal(november30.readouts.find((item) => item.kind === "wednesday")?.status, "published");
+  assert.equal(november30.readouts.find((item) => item.kind === "friday")?.status, "published");
   assert.equal(
     november30.calls.find((call) => call.handle === "TraderJonesy")?.sourceUrl,
     "https://x.com/TraderJonesy/status/2127126184332865905",
@@ -186,8 +187,15 @@ test("November 23 is graded through the early close and November 30 has Monday n
   assert.equal(noon.length, 2);
   assert.equal(noon.find((grade) => grade.callId.endsWith("TraderJonesy"))?.score, 52);
   assert.equal(noon.find((grade) => grade.callId.endsWith("CheddarFlow"))?.score, 44);
-  assert.equal(november30.grades.filter((grade) => grade.readout === "wednesday").length, 0);
-  assert.equal(november30.grades.filter((grade) => grade.readout === "friday").length, 0);
+  const wednesday = november30.grades.filter((grade) => grade.readout === "wednesday");
+  const friday = november30.grades.filter((grade) => grade.readout === "friday");
+  assert.equal(wednesday.length, 2);
+  assert.equal(friday.length, 2);
+  assert.equal(wednesday.find((grade) => grade.callId.endsWith("TraderJonesy"))?.score, 82);
+  assert.equal(wednesday.find((grade) => grade.callId.endsWith("CheddarFlow"))?.score, 66);
+  assert.equal(friday.find((grade) => grade.callId.endsWith("TraderJonesy"))?.score, 45);
+  assert.equal(friday.find((grade) => grade.callId.endsWith("CheddarFlow"))?.score, 41);
+  assert.equal(november30.grades.length, november30.calls.length * 4);
 });
 
 test("watchlist and viral posts share the weekly board", () => {
