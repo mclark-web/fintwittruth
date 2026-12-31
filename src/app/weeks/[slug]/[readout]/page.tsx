@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { cohortDisplayStart } from "@/lib/search-scope";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PendingSettleLink } from "@/components/board-state";
@@ -97,7 +98,7 @@ export default async function ReadoutPage({
       </p>
       <div className="mt-4">
         <CohortWindow
-          collectStart={cohort.collectStart}
+          collectStart={cohort.dataset === "live" ? cohortDisplayStart(cohort.collectStart, cohort.mondayAt) : cohort.collectStart}
           collectEnd={cohort.collectEnd}
           mondayAt={cohort.mondayAt}
         />

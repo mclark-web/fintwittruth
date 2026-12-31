@@ -4,7 +4,7 @@ import Link from "next/link";
 import { GcTube } from "@/components/gc-tube";
 import { pendingReadoutKinds, settledReadoutKinds } from "@/lib/board";
 import { etYmd } from "@/lib/format";
-import { UNGRADED_HORIZON, pendingClosure, ungradedHorizonLine } from "@/lib/grades";
+import { UNGRADED_HORIZON, pendingClosure, readoutSessionYmd, ungradedHorizonLine } from "@/lib/grades";
 import { READOUT_META } from "@/lib/labels";
 import { getCohort, listCohortSlugs, type CohortView } from "@/lib/queries";
 
@@ -88,7 +88,7 @@ export default async function PendingPage() {
                       <p className="mt-2 text-sm text-[#9a9aa3]">
                         {ungradedHorizonLine({
                           kind,
-                          sessionYmd: etYmd(cohort.mondayAt),
+                          sessionYmd: cohort.slug === "2026-12-21" ? readoutSessionYmd(kind, cohort) : etYmd(cohort.mondayAt),
                           time: READOUT_META[kind].time,
                         })}
                       </p>

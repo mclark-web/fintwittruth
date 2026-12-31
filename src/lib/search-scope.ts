@@ -1,5 +1,5 @@
-import type { CohortWindow } from "./calendar";
-import { formatScopeWhen } from "./format";
+import { addCalendarDays, marketHoliday, parseCalendarDay, settlementIsDue, zonedToUtc, type CohortWindow } from "./calendar";
+import { etYmd, formatScopeWhen, formatWeekday } from "./format";
 
 /** Graded prints in the written selection rule, in that order. */
 export const GRADED_PRINT_LIST =
@@ -19,6 +19,7 @@ export const OCT19_X_SCOPE =
  * Recorded search coverage from checked-weeks.csv.
  * `substack` — Substack for the whole window, X not searched.
  * `substack+x` — both sources for the whole window.
+ * `substack+x-weekend` — both sources only from Friday 4:00 PM ET through Sunday 5:00 PM ET.
  * `substack+x-from-<ISO>` — Substack for the whole window, X only from that instant through the end.
  */
 export type WeekCoverage = {
@@ -31,6 +32,7 @@ export function parseWeekCoverage(value: string): WeekCoverage | null {
   const text = value.trim();
   if (text === "substack") return { substack: true, x: "none" };
   if (text === "substack+x") return { substack: true, x: "full" };
+  if (text === "substack+x-weekend") return { substack: true, x: "full" };
   const from = /^substack\+x-from-(\S+)$/.exec(text);
   if (!from) return null;
   const xFrom = new Date(from[1] ?? "");
@@ -83,7 +85,7 @@ export function emptyWeekHeading(coverage = ""): string {
 }
 
 export function emptyWeekSearchLine(window: CohortWindow, coverage = ""): string {
-  const start = formatScopeWhen(window.collectStart);
+  const start = formatScopeWhen(emptyWeekDisplayStart(window, coverage));
   const end = formatScopeWhen(window.collectEnd);
   const reach = parseWeekCoverage(coverage);
   if (!reach) {
@@ -105,4 +107,52 @@ export function emptyWeekSearchLine(window: CohortWindow, coverage = ""): string
         ? `X was searched from ${start} through ${end}.`
         : `X was searched only from ${formatScopeWhen(reach.xFrom ?? X_SEARCH_START)} through ${end}.`;
   return `${substack} ${x} ${tail}`;
+}
+
+/** Weekend-only searches began at the previous Friday 4:00 PM ET. */
+export function weekendSearchStart(mondayAt: Date): Date {
+  const friday = addCalendarDays(parseCalendarDay(etYmd(mondayAt)), -3);
+  return zonedToUtc(friday.year, friday.month, friday.day, 16, 0);
+}
+
+/** Display only. The stored collect calendar and older weeks stay as recorded. */
+export function emptyWeekDisplayStart(window: CohortWindow, coverage = ""): Date {
+  return coverage.trim() === "substack+x-weekend" ? weekendSearchStart(window.mondayAt) : window.collectStart;
+}
+
+export function cohortDisplayStart(collectStart: Date, mondayAt: Date): Date {
+  return etYmd(mondayAt) === "2026-12-21" ? weekendSearchStart(mondayAt) : collectStart;
+}
+
+function joinList(items: string[]): string {
+  if (items.length <= 1) return items.join("");
+  if (items.length === 2) return items[0] + " and " + items[1];
+  return items.slice(0, -1).join(", ") + ", and " + items[items.length - 1];
+}
+
+/** Checkpoint status for a checked week with no qualifying calls. Older weeks keep their display. */
+export function weekendEmptyWeekStatus(window: CohortWindow, coverage = "", now: Date = new Date()): string | null {
+  if (coverage.trim() !== "substack+x-weekend") return null;
+  const points = [
+    { at: window.mondayAt, label: "noon", monday: true },
+    { at: window.wednesdayAt, label: "close", monday: false },
+    { at: window.fridayAt, label: "close", monday: false },
+  ];
+  const printed: string[] = [];
+  const other: string[] = [];
+  for (const point of points) {
+    const day = formatWeekday(point.at);
+    const holiday = marketHoliday(etYmd(point.at));
+    if (holiday) {
+      const name = holiday.replace(/\.\s*The cash session is closed\.$/, "");
+      other.push("The market " + (now >= point.at ? "was" : "is") + " closed on " + day + " for " + name + ", so that checkpoint stays ungraded.");
+    } else {
+      const due = point.monday ? now >= point.at : settlementIsDue(point.at, now);
+      if (due) printed.push(day + " " + point.label);
+      else other.push(day + " " + point.label + " has not printed yet.");
+    }
+  }
+  const parts = [now < window.fridayAt ? "In progress." : "Week completed."];
+  if (printed.length) parts.push("The market printed " + joinList(printed) + ".");
+  return [...parts, ...other].join(" ");
 }

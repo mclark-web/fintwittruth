@@ -125,6 +125,15 @@ test("the verified book round-trips through the CSV and the scorer", () => {
         pendingIds.push(`${row.call_id} ${kind}`);
         continue;
       }
+      if (status === "CLOSED") {
+        assert.equal(row.call_id, "2026-12-21__AdamMancini4");
+        assert.equal(kind, "friday");
+        assert.equal(row.friday_date, "2026-12-25");
+        for (const field of ["price", "score", "grade", "stance", "text"] as const) {
+          assert.equal(row[`${kind}_${field}`], "");
+        }
+        continue;
+      }
       assert.equal(status, "GRADED");
       assert.ok(Number(row.ref_price) > 0);
       assert.ok(Number(row[`${kind}_price`]) > 0);
