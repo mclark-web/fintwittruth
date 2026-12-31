@@ -495,6 +495,37 @@
           "verification": "Fetched 2026-11-30 from the account timeline. created_at Sun Nov 29 19:42:57 +0000 2026 (2:42 PM ET), inside the Wednesday 12:00 PM ET through Sunday 5:00 PM ET collect window. Text is the public post. The post names $SPY and $QQQ, says futures should open green, and says the QQQ calls come off in the 670-680s. Primary print is QQQ. 731 and 657 are where the post says the weekend market was, not targets. 670 and 680 are stored as the QQQ target zone."
         }
       ]
+    },
+    {
+      "slug": "2026-12-21",
+      "historySlug": "2026-12-21",
+      "title": "Verified weekend book",
+      "summary": "Graded through Wednesday, December 23. Searched Substack from Friday, December 18 at 4:00 PM ET through Sunday, December 20 at 5:00 PM ET. X was searched from Friday, December 18 at 4:00 PM ET through Sunday, December 20 at 5:00 PM ET. Each card quotes the post and links the source. This is not a complete FinTwit scrape. Monday noon is recorded. Wednesday, December 23 is that day's official close. The market was closed on Friday, December 25 for Christmas Day, so Friday stays ungraded.",
+      "monday": { "year": 2026, "month": 12, "day": 21 },
+      "calls": [
+        {
+          "id": "2026-12-21__AdamMancini4",
+          "handle": "AdamMancini4",
+          "displayName": "Adam Mancini",
+          "bio": "Verified public post. The card quotes the post and links the canonical URL.",
+          "posture": "Plan for 7560",
+          "accent": "#0f766e",
+          "bucket": "watchlist",
+          "postedAt": "2026-12-19T17:23:54.000Z",
+          "sourceUrl": "https://x.com/AdamMancini4/status/2134338948772086000",
+          "direction": "bullish",
+          "conviction": "medium",
+          "primary": "SPY",
+          "sentiment": "meltup",
+          "toneLabel": "Bulls must continue",
+          "engagement": 0,
+          "tickers": ["ES"],
+          "explicit": true,
+          "levels": [],
+          "body": "Big Picture View #ES_F: On Tuesday, we got long on the macro Failed Breakdown of the Nov 20th 6960 low given in newsletter. We hit 7380 target yesterday\n\nPlan Next Week: 7505, dip, then 7560 downtrend channel resistance next. That must clear to end the 2.5 month grind lower. Supports in newsletter",
+          "verification": "Fetched 2026-12-31 from X. created_at Sat Dec 19 17:23:54 +0000 2026 (12:23 PM ET), inside the Friday 4:00 PM ET through Sunday 5:00 PM ET weekend window. Text is the full public note. The post names #ES_F and gives the next week's path as 7505, a dip, then 7560 downtrend channel resistance. The attached chart says bulls must continue this. Primary print is SPY because ES grades on the SPY print. The ES point levels are not stored as SPY prices."
+        }
+      ]
     }
   ]
 }

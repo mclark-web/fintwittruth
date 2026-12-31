@@ -150,14 +150,17 @@ test("Friday September 25 uses the official close", { skip: skipWithoutDb }, asy
   assert.doesNotMatch(html, /aria-label="0% GC Scale, EXIT LIQUIDITY"/);
 });
 
-test("a fully graded live book has nothing waiting", { skip: skipWithoutDb }, async () => {
+test("live weeks list only the Christmas holiday as ungraded", { skip: skipWithoutDb }, async () => {
   const { default: PendingPage } = await import("../app/pending/page");
   const html = renderToStaticMarkup(await PendingPage());
   assert.doesNotMatch(html, /\/weeks\/2026-11-16\/pending/);
   assert.doesNotMatch(html, /\/weeks\/2026-11-09\/pending/);
   assert.doesNotMatch(html, /\/weeks\/2026-11-23\/pending/);
   assert.doesNotMatch(html, /\/weeks\/2026-11-30\/pending/);
-  assert.match(html, /Nothing is waiting/);
+  assert.match(html, /\/weeks\/2026-12-21\/pending/);
+  assert.match(html, /Not graded yet · market closed for Christmas Day/);
+  assert.doesNotMatch(html, /off the board until/);
+  assert.equal((html.match(/href="\/weeks\/[^"]+\/pending"/g) ?? []).length, 1);
   assert.doesNotMatch(html, /2 settled · 2 waiting/);
   assert.doesNotMatch(html, /aria-label="0% GC Scale, EXIT LIQUIDITY"/);
   assert.doesNotMatch(html, /NOT GRADED/);

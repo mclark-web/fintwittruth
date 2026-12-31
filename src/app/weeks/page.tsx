@@ -4,7 +4,7 @@ import Link from "next/link";
 import { GcTube } from "@/components/gc-tube";
 import { closedPendingLiveWeeks, emptyLiveWeeks, futureLiveWeek } from "@/lib/empty-weeks";
 import { etYmd, formatScopeWhen, formatScore, formatShortDay } from "@/lib/format";
-import { emptyWeekHeading, emptyWeekSearchLine } from "@/lib/search-scope";
+import { cohortDisplayStart, emptyWeekDisplayStart, emptyWeekHeading, emptyWeekSearchLine, weekendEmptyWeekStatus } from "@/lib/search-scope";
 import { gcBoardGrade, LABOR_DAY_UNGRADED_LINE, UNGRADED_HORIZON, ungradedHorizonLine } from "@/lib/grades";
 import { readoutClock, READOUT_META } from "@/lib/labels";
 import { getCohortList } from "@/lib/queries";
@@ -95,9 +95,12 @@ export default async function WeeksPage() {
                     {emptyWeekHeading(row.week.coverage)}
                   </Link>
                 </h2>
+                {weekendEmptyWeekStatus(row.week.window, row.week.coverage) ? (
+                  <p className="mt-2 max-w-2xl text-sm text-ink">{weekendEmptyWeekStatus(row.week.window, row.week.coverage)}</p>
+                ) : null}
                 <p className="mt-2 max-w-2xl text-sm text-muted">{emptyWeekSearchLine(row.week.window, row.week.coverage)}</p>
                 <p className="mt-2 text-xs text-muted">
-                  {formatScopeWhen(row.week.window.collectStart)} through {formatScopeWhen(row.week.window.collectEnd)}
+                  {formatScopeWhen(emptyWeekDisplayStart(row.week.window, row.week.coverage))} through {formatScopeWhen(row.week.window.collectEnd)}
                 </p>
               </article>
             </li>
@@ -121,7 +124,7 @@ export default async function WeeksPage() {
                     </h2>
                     <p className="mt-2 max-w-2xl text-sm text-muted">{row.cohort.summary}</p>
                     <p className="mt-2 text-xs text-muted">
-                      {formatScopeWhen(row.cohort.collectStart)} through {formatScopeWhen(row.cohort.collectEnd)}
+                      {formatScopeWhen(row.cohort.dataset === "live" ? cohortDisplayStart(row.cohort.collectStart, row.cohort.mondayAt) : row.cohort.collectStart)} through {formatScopeWhen(row.cohort.collectEnd)}
                     </p>
                   </div>
                 </div>
@@ -163,7 +166,9 @@ export default async function WeeksPage() {
                             ? `On the board · ${clock}`
                             : waitingLine === LABOR_DAY_UNGRADED_LINE
                               ? waitingLine
-                              : `Off the board until ${clock}`}
+                              : row.cohort.dataset === "live" && row.cohort.slug === "2026-12-21" && kind === "friday"
+                                ? "Market closed (Christmas Day) · Not graded yet"
+                                : `Off the board until ${clock}`}
                         </span>
                         </Link>
                       </li>

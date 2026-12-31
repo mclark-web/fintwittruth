@@ -31,6 +31,11 @@ export function ungradedHorizonLine(input: {
   if ((input.kind === "monday" || input.kind === "monday-gap") && holiday?.includes("Labor Day")) {
     return LABOR_DAY_UNGRADED_LINE;
   }
+  if (input.sessionYmd === "2026-12-25") {
+    return input.role
+      ? `${UNGRADED_HORIZON} · ${input.role} · market closed for Christmas Day`
+      : `${UNGRADED_HORIZON} · market closed for Christmas Day`;
+  }
   const until = `off the board until ${input.time}`;
   return input.role ? `${UNGRADED_HORIZON} · ${input.role} · ${until}` : `${UNGRADED_HORIZON} · ${until}`;
 }

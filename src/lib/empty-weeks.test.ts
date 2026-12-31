@@ -5,6 +5,7 @@ import test from "node:test";
 import { buildCohortWindow, parseCalendarDay } from "./calendar";
 import {
   checkedWeekRows,
+  emptyLiveWeeks,
   closedPendingFromSlugs,
   emptyWeeksFromSlugs,
   futureWeekFromSlugs,
@@ -15,7 +16,7 @@ import {
   resolveLiveWeek,
 } from "./empty-weeks";
 import { formatScopeWhen } from "./format";
-import { GRADED_PRINT_LIST, OCT19_X_SCOPE, X_SEARCH_START, emptyWeekHeading, emptyWeekSearchLine, methodologySourceLead } from "./search-scope";
+import { GRADED_PRINT_LIST, OCT19_X_SCOPE, X_SEARCH_START, emptyWeekHeading, emptyWeekSearchLine, methodologySourceLead, cohortDisplayStart, emptyWeekDisplayStart, weekendEmptyWeekStatus } from "./search-scope";
 
 test("empty weeks come from the collect calendar and skip weeks that have calls", () => {
   const now = new Date("2026-10-20T16:00:00Z");
@@ -135,7 +136,7 @@ test("an empty week names recorded coverage and does not assume X for a later we
 test("the open week steps to the first Monday whose collect window is still open", () => {
   const beforeClose = new Date("2026-11-15T21:57:00.000Z");
   assert.equal(formatScopeWhen(beforeClose), "Sunday, November 15 at 4:57\u00a0PM\u00a0ET");
-  // Weeks of November 16, 23, and 30 are loaded cohorts. December 7, 14, 21, and 28 are checked weeks.
+  // Weeks of November 16, 23, and 30 are loaded cohorts. December 7, 14, and 28 are checked empty weeks. December 21 has a graded call.
   assert.equal(resolveLiveWeek("2026-11-16", beforeClose).status, 404);
   assert.equal(resolveLiveWeek("2026-11-23", beforeClose).status, 404);
   assert.equal(resolveLiveWeek("2026-11-30", beforeClose).status, 404);
@@ -224,4 +225,41 @@ test("an empty week's heading names a search result only when coverage is record
   assert.equal(emptyWeekHeading(""), "No search on record");
   assert.equal(emptyWeekHeading("substack"), "No qualifying calls");
   assert.equal(emptyWeekHeading("substack+x-from-2026-10-16T14:22:00.000Z"), "No qualifying calls");
+});
+
+test("late December empty weeks show the weekend search and their checkpoint status", () => {
+  const now = new Date("2026-12-31T19:41:00.000Z");
+  const weeks = emptyLiveWeeks(now);
+  const dec7 = weeks.find((week) => week.slug === "2026-12-07");
+  assert.ok(dec7);
+  assert.equal(dec7.coverage, "substack+x");
+  assert.match(emptyWeekSearchLine(dec7.window, dec7.coverage), /Searched Substack from Wednesday, December 2 at 12:00/);
+  assert.equal(weekendEmptyWeekStatus(dec7.window, dec7.coverage, now), null);
+  assert.equal(emptyWeekDisplayStart(dec7.window, dec7.coverage).getTime(), dec7.window.collectStart.getTime());
+
+  const dec14 = weeks.find((week) => week.slug === "2026-12-14");
+  const dec28 = weeks.find((week) => week.slug === "2026-12-28");
+  assert.ok(dec14 && dec28);
+  assert.equal(weeks.some((week) => week.slug === "2026-12-21"), false);
+  assert.equal(emptyWeekDisplayStart(dec14.window, dec14.coverage).toISOString(), "2026-12-11T21:00:00.000Z");
+  assert.equal(emptyWeekDisplayStart(dec28.window, dec28.coverage).toISOString(), "2026-12-25T21:00:00.000Z");
+  for (const week of [dec14, dec28]) {
+    assert.equal(week.coverage, "substack+x-weekend");
+    assert.equal(emptyWeekHeading(week.coverage), "No qualifying calls");
+    const line = emptyWeekSearchLine(week.window, week.coverage);
+    assert.match(line, /^Searched Substack from Friday,/);
+    assert.match(line, /X was searched from Friday,/);
+    assert.doesNotMatch(line, /Wednesday/);
+  }
+  assert.equal(
+    weekendEmptyWeekStatus(dec14.window, dec14.coverage, now),
+    "Week completed. The market printed Mon Dec 14 noon, Wed Dec 16 close, and Fri Dec 18 close.",
+  );
+  assert.equal(
+    weekendEmptyWeekStatus(dec28.window, dec28.coverage, now),
+    "In progress. The market printed Mon Dec 28 noon and Wed Dec 30 close. The market is closed on Fri Jan 1 for New Year's Day, so that checkpoint stays ungraded.",
+  );
+  const dec21 = buildCohortWindow(parseCalendarDay("2026-12-21"));
+  assert.equal(cohortDisplayStart(dec21.collectStart, dec21.mondayAt).toISOString(), "2026-12-18T21:00:00.000Z");
+  assert.equal(cohortDisplayStart(dec7.window.collectStart, dec7.window.mondayAt).getTime(), dec7.window.collectStart.getTime());
 });

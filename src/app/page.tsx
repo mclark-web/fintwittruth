@@ -5,7 +5,8 @@ import { GradePill, GcTube } from "@/components/gc-tube";
 import { NoiseIndex, QuoteTape } from "@/components/market";
 import { Avatar } from "@/components/score";
 import { closedPendingLiveWeeks, emptyLiveWeeks } from "@/lib/empty-weeks";
-import { parseWeekCoverage } from "@/lib/search-scope";
+import { parseWeekCoverage, weekendEmptyWeekStatus } from "@/lib/search-scope";
+import type { CohortWindow } from "@/lib/calendar";
 import { formatAsOf, formatDay, formatRate, formatScore, formatScopeWhen, formatShortDay, referenceCloseDay } from "@/lib/format";
 import { gcBoardGrade, gcGrade } from "@/lib/grades";
 import { GC_SCALE_BANDS } from "@/lib/labels";
@@ -44,7 +45,7 @@ function priceMoveLabel(cohort: CohortView, kind: ReadoutKind): string {
   return `${formatScopeWhen(at)} vs ${formatDay(close)} close`;
 }
 
-function emptyWeeksLine(weeks: { coverage: string; window: { mondayAt: Date } }[]): string {
+function emptyWeeksLine(weeks: { coverage: string; window: CohortWindow }[]): string {
   const days = (list: typeof weeks) => list.map((week) => formatShortDay(week.window.mondayAt)).join(" and ");
   const plural = (list: typeof weeks) => (list.length === 1 ? "week" : "weeks");
   const covered = weeks.filter((week) => parseWeekCoverage(week.coverage));
@@ -52,6 +53,12 @@ function emptyWeeksLine(weeks: { coverage: string; window: { mondayAt: Date } }[
   const parts: string[] = [];
   if (covered.length) parts.push(`No qualifying calls in the ${plural(covered)} of ${days(covered)}, so nothing to grade.`);
   if (uncovered.length) parts.push(`No search coverage is recorded for the ${plural(uncovered)} of ${days(uncovered)}, so nothing to grade.`);
+  for (const week of covered) {
+    const status = weekendEmptyWeekStatus(week.window, week.coverage);
+    if (status?.startsWith("In progress.")) {
+      parts.push(`Week of ${formatShortDay(week.window.mondayAt)}: ${status}`);
+    }
+  }
   return parts.join(" ");
 }
 

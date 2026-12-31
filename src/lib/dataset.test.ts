@@ -165,7 +165,8 @@ test("November 23 is graded through the early close and November 30 is graded th
 
   const november30 = data.cohorts.find((cohort) => cohort.slug === "2026-11-30");
   assert.ok(november30);
-  assert.equal(november30.isLatest, true);
+  assert.equal(november30.isLatest, false);
+  assert.equal(data.cohorts.find((cohort) => cohort.slug === "2026-12-21")?.isLatest, true);
   assert.equal(november30.calls.length, 2);
   assert.match(november30.summary, /Wednesday, November 25, 2026 at 12:00 PM ET through Sunday, November 29 at 5:00 PM ET/);
   assert.match(november30.summary, /Wednesday, December 2 and Friday, December 4 are those days' official closes/);
